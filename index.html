@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffdde1, #ffe6f0, #fff0f5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h1 {
+    color: #d6336c;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+  }
+  p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    font-size: 1.05em;
+  }
+  button {
+    background: #d6336c;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s, background 0.2s;
+    font-family: inherit;
+  }
+  button:hover {
+    background: #c2255c;
+    transform: scale(1.05);
+  }
+  .hidden { display: none; }
+  .overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+  }
+  .popup {
+    background: #fff;
+    border-radius: 16px;
+    padding: 35px 25px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 0.4s ease-in;
+  }
+  .popup h2 {
+    color: #d6336c;
+    margin-bottom: 15px;
+  }
+  .popup p {
+    font-size: 0.98em;
+    text-align: left;
+  }
+  .heart {
+    font-size: 2em;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- First Page -->
+  <div class="card" id="page1">
+    <div class="heart">❤️</div>
+    <h1>Hey,</h1>
+    <p>There is something I wanted to tell you, and I thought this little page would be the best way.</p>
+    <p>You don't have to rush through it. Just click below whenever you're ready.</p>
+    <button onclick="showPopup()">Open Message</button>
+  </div>
+
+  <!-- Popup -->
+  <div class="overlay hidden" id="popup">
+    <div class="popup">
+      <h2>💌 A Small Note</h2>
+      <p>Before you continue, I want you to know one thing:</p>
+      <p>No matter what happens, I genuinely care about you. This page isn't meant to pressure you or make you feel obligated in any way.</p>
+      <p>Click "Continue" only if you'd like to read the rest.</p>
+      <button onclick="showFinal()">Continue</button>
+    </div>
+  </div>
+
+  <!-- Final Page -->
+  <div class="card hidden" id="page2">
+    <div class="heart">❤️</div>
+    <h1>For You</h1>
+    <p>I just want you to know that I will be there if you ever need me.</p>
+    <p>I know you may be confused right now, and I completely respect your feelings and every decision you make. Take all the time you need.</p>
+    <p>I don't want to force you into making any decision. What matters most to me is your comfort, your happiness, and your peace of mind.</p>
+    <p>No matter what you choose, I will always appreciate the moments we've shared and the wonderful person you are.</p>
+    <p>If someday you need someone to listen, support you, or simply be there, I'll be here.</p>
+    <p>Take care of yourself, and remember that you are truly special.</p>
+    <div class="heart">❤️</div>
+  </div>
+
+  <script>
+    function showPopup() {
+      document.getElementById('popup').classList.remove('hidden');
+    }
+    function showFinal() {
+      document.getElementById('popup').classList.add('hidden');
+      document.getElementById('page1').classList.add('hidden');
+      document.getElementById('page2').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
