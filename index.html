@@ -131,9 +131,11 @@
       document.getElementById('popup').classList.remove('hidden');
     }
     function showFinal() {
-      document.getElementById('popup').classList.add('hidden');
-      document.getElementById('page1').classList.add('hidden');
+      var popup = document.getElementById('popup');
+      popup.style.display = 'none';
+      document.getElementById('page1').style.display = 'none';
       document.getElementById('page2').classList.remove('hidden');
+      document.getElementById('page2').style.display = 'block';
     }
   </script>
 
